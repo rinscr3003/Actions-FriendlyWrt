@@ -5,6 +5,8 @@ on:
 jobs:
   prepare_release:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     if: github.event.repository.owner.id == github.event.sender.id
     steps:
     - name: Get release tag
@@ -29,6 +31,8 @@ jobs:
   build_friendlywrt:
     needs: prepare_release
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     if: github.event.repository.owner.id == github.event.sender.id
     strategy:
       matrix:
@@ -182,6 +186,8 @@ jobs:
   build_img:
     needs: [prepare_release,build_friendlywrt]
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     if: github.event.repository.owner.id == github.event.sender.id
 
     strategy:
@@ -380,6 +386,8 @@ jobs:
   cleanup_intermediate_assets:
     needs: [prepare_release, build_img]
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     if: github.event.repository.owner.id == github.event.sender.id
     steps:
     - name: Delete intermediate assets from release
