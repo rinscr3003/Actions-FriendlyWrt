@@ -3,6 +3,12 @@
 CONFIGS=(
   "CONFIG_NET_ACT_CT=m"
   "CONFIG_NET_ACT_CTINFO=m"
+  # rinscr3003: Add MHI WWAN modules
+  "CONFIG_WWAN=y"
+  "CONFIG_MHI_BUS=y"
+  "CONFIG_MHI_BUS_PCI_GENERIC=y"
+  "CONFIG_MHI_NET=y"
+  "CONFIG_MHI_WWAN_CTRL=y"
 )
 
 source .current_config.mk
