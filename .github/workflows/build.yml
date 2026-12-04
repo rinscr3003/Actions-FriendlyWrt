@@ -31,6 +31,7 @@ jobs:
   build_friendlywrt:
     needs: prepare_release
     runs-on: ubuntu-22.04
+    timeout-minutes: 1440
     permissions:
       contents: write
     if: github.event.repository.owner.id == github.event.sender.id
@@ -186,7 +187,7 @@ jobs:
   build_img:
     needs: [prepare_release,build_friendlywrt]
     runs-on: ubuntu-22.04
-    timeout-minutes: 720
+    timeout-minutes: 1440
     permissions:
       contents: write
     if: github.event.repository.owner.id == github.event.sender.id
