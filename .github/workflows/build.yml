@@ -194,7 +194,7 @@ jobs:
     strategy:
       matrix:
         VERSION: ['25.12']
-        CPU: [rk3328, rk3528, rk3399, rk3566, rk3568, rk3576, rk3588]
+        CPU: [rk3568]
         SET: [docker, non-docker]
     steps:
     - name: Checkout
@@ -326,6 +326,15 @@ jobs:
       run: |
         cd project
         tar xzf "../host-pm-${{ matrix.VERSION }}.tgz"
+
+    - name: Prepare rtw88 for Linux 6.1
+      if: matrix.CPU == 'rk3568'
+      run: |
+        mkdir -p project/scripts/sd-fuse/out
+        git clone --depth=1 --branch master https://github.com/lwfinger/rtw88 \
+          project/scripts/sd-fuse/out/rtw88
+        git -C project/scripts/sd-fuse/out/rtw88 apply --unidiff-zero \
+          "$GITHUB_WORKSPACE/scripts/patches/rtw88-linux-6.1.patch"
 
     - name: Compile uboot and kernel
       run: |
