@@ -6,3 +6,9 @@ diff --git a/rtw8723b.c b/rtw8723b.c
 -		   FIELD_PREP_CONST(BIT_MASK_AGG_BURST_SIZE, AGG_BURST_SIZE));
 +		   FIELD_PREP(BIT_MASK_AGG_BURST_NUM, AGG_BURST_NUM) |
 +		   FIELD_PREP(BIT_MASK_AGG_BURST_SIZE, AGG_BURST_SIZE));
+diff --git a/rtw8723bs.c b/rtw8723bs.c
+--- a/rtw8723bs.c
++++ b/rtw8723bs.c
+@@ -8 +8 @@
+-#include <linux/mmc/sdio_ids.h>
++#include "sdio_ids.h"
